@@ -1,0 +1,316 @@
+/* Open Fincas Medellín · página de enlaces */
+
+@font-face { font-family: "Anton"; src: url("../fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  /* Marca */
+  --azul: #2F57AA;
+  --naranja: #FF7F2A;
+  --naranja-hondo: #F06A12;
+  --noche: #13234A;
+  --noche-2: #0C1733;
+  --blanco: #FFFFFF;
+  /* Texto sobre fondo oscuro */
+  --texto: #F4F6FB;
+  --texto-suave: rgba(244, 246, 251, .78);
+  --vidrio: rgba(255, 255, 255, .10);
+  --vidrio-borde: rgba(255, 255, 255, .22);
+
+  --radio: 18px;
+  --rapido: 140ms;
+  --suave: cubic-bezier(.22, .8, .24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: var(--texto);
+  background: var(--noche-2);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+
+/* ---------- Escena ---------- */
+.escena {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}
+
+/* Fotos de fondo (celular: ocupan toda la pantalla) */
+.fotos {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--noche);
+}
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.4s ease, transform 7s linear;
+}
+.foto.activa { opacity: 1; transform: scale(1); }
+
+.velo {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(12, 23, 51, .55) 0%, rgba(12, 23, 51, .05) 26%, rgba(12, 23, 51, .35) 46%, rgba(12, 23, 51, .88) 66%, var(--noche-2) 92%);
+}
+
+/* Rayita de arriba que se llena mientras se ve cada foto */
+.avance {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  width: 96px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .28);
+  overflow: hidden;
+}
+.avance i {
+  display: block;
+  height: 100%;
+  background: var(--blanco);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.avance i.corre { animation: llenar var(--duracion, 5.5s) linear both; }
+@keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Columna de contenido ---------- */
+.tarjeta {
+  position: relative;
+  min-height: 100svh;
+  width: min(100%, 460px);
+  margin-inline: auto;
+  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.marca {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+/* El sol de la marca: brilla detrás del logo y "sale" al cargar */
+.sol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  margin: -170px 0 0 -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 127, 42, .55) 0%, rgba(255, 127, 42, .18) 42%, rgba(255, 127, 42, 0) 70%);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: amanecer 1.6s var(--suave) both;
+}
+
+.logo {
+  position: relative;
+  background: var(--blanco);
+  border-radius: 22px;
+  padding: 16px 26px;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .6) inset;
+  animation: entrar .7s var(--suave) .15s both;
+}
+.logo img { width: 168px; height: auto; }
+
+.sello {
+  margin: 0;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  animation: entrar .6s var(--suave) .3s both;
+}
+.sello span { color: var(--naranja); margin-inline: .25em; }
+
+h1 {
+  margin: 0;
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 11vw, 3.1rem);
+  line-height: .98;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  animation: entrar .6s var(--suave) .38s both;
+}
+h1 span { display: block; color: var(--naranja); }
+
+.bajada {
+  margin: 12px auto 24px;
+  max-width: 34ch;
+  font-size: .92rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+  animation: entrar .6s var(--suave) .46s both;
+}
+
+/* ---------- Botones ---------- */
+.enlaces { display: grid; gap: 12px; }
+
+.boton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 12px 18px 12px 12px;
+  border-radius: var(--radio);
+  color: var(--texto);
+  text-decoration: none;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  overflow: hidden;
+  transition: transform var(--rapido) var(--suave), background var(--rapido) ease, border-color var(--rapido) ease;
+  animation: entrar .6s var(--suave) both;
+  -webkit-tap-highlight-color: transparent;
+}
+.enlaces .boton:nth-child(1) { animation-delay: .55s; }
+.enlaces .boton:nth-child(2) { animation-delay: .63s; }
+.enlaces .boton:nth-child(3) { animation-delay: .71s; }
+
+.boton:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .34); }
+.boton:active { transform: scale(.97); }
+.boton:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+
+.icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .14);
+}
+.icono svg { width: 23px; height: 23px; fill: currentColor; }
+
+.texto { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.texto strong { font-weight: 800; font-size: 1rem; line-height: 1.2; }
+.texto small { font-weight: 700; font-size: .78rem; color: var(--texto-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.flecha {
+  flex: none;
+  font-size: 1.15rem;
+  opacity: .7;
+  transition: transform var(--rapido) var(--suave), opacity var(--rapido) ease;
+}
+.boton:hover .flecha { transform: translateX(3px); opacity: 1; }
+
+/* WhatsApp: el botón principal, en el naranja de la marca */
+.boton--whatsapp {
+  min-height: 76px;
+  background: linear-gradient(135deg, var(--naranja) 0%, var(--naranja-hondo) 100%);
+  border-color: rgba(255, 255, 255, .35);
+  box-shadow: 0 16px 34px -14px rgba(255, 127, 42, .75);
+}
+.boton--whatsapp:hover { background: linear-gradient(135deg, #FF8A3B 0%, var(--naranja) 100%); }
+.boton--whatsapp .icono { background: var(--blanco); color: #1FAF54; width: 50px; height: 50px; border-radius: 50%; }
+.boton--whatsapp .icono svg { width: 28px; height: 28px; }
+.boton--whatsapp .texto strong { font-size: 1.06rem; }
+.boton--whatsapp .texto small { color: rgba(255, 255, 255, .92); font-size: .9rem; letter-spacing: .04em; }
+.boton--whatsapp .flecha { opacity: 1; }
+
+/* Un brillo que cruza el botón de WhatsApp de vez en cuando */
+.boton--whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: brillo 5.5s ease-in-out 1.6s infinite;
+  pointer-events: none;
+}
+
+.pie {
+  margin-top: 22px;
+  text-align: center;
+  font-size: .72rem;
+  color: rgba(244, 246, 251, .55);
+}
+.pie p { margin: 0; }
+
+/* ---------- Olas ---------- */
+.olas {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  height: 70px;
+  pointer-events: none;
+  overflow: visible;
+}
+.ola { fill: var(--azul); }
+.ola--1 { opacity: .22; animation: oleaje 14s linear infinite; }
+.ola--2 { opacity: .35; animation: oleaje 9s linear infinite reverse; }
+
+/* ---------- Animaciones ---------- */
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes amanecer { from { opacity: 0; transform: translateY(40px) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes brillo { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes oleaje { from { transform: translateX(0); } to { transform: translateX(-720px); } }
+
+/* ---------- Pantallas grandes: foto enmarcada al lado ---------- */
+@media (min-width: 900px) {
+  body {
+    background:
+      radial-gradient(60% 70% at 78% 30%, rgba(255, 127, 42, .16) 0%, rgba(255, 127, 42, 0) 60%),
+      radial-gradient(70% 80% at 10% 90%, rgba(47, 87, 170, .35) 0%, rgba(47, 87, 170, 0) 60%),
+      var(--noche-2);
+  }
+  .escena {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 440px);
+    justify-content: center;
+    align-items: center;
+    gap: 72px;
+    padding: 48px 32px 90px;
+  }
+  .fotos {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    border-radius: 28px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08);
+  }
+  .velo { background: linear-gradient(180deg, rgba(12, 23, 51, .35) 0%, rgba(12, 23, 51, 0) 22%, rgba(12, 23, 51, 0) 75%, rgba(12, 23, 51, .45) 100%); }
+  .tarjeta { min-height: 0; padding: 0; justify-content: center; }
+  .olas { height: 110px; }
+}
+
+/* ---------- Quien prefiere menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+  .foto { transform: none; }
+  .boton--whatsapp::after { display: none; }
+}
